@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gowthami — A Special Rakhi Song From Gopi</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fff1f5, #fff8ed);
+      color: #4a2631;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      text-align: center;
+      background: rgba(255,255,255,.94);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: 0 15px 45px rgba(100,50,70,.15);
+    }
+    .rakhi { font-size: 58px; margin-bottom: 10px; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 27px;
+      line-height: 1.25;
+    }
+    .message {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 18px 0 26px;
+    }
+    .play {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 32px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #8e3154;
+      color: white;
+      box-shadow: 0 8px 20px rgba(142,49,84,.25);
+    }
+    .play:active { transform: scale(.98); }
+    .note {
+      margin-top: 22px;
+      font-size: 13px;
+      opacity: .65;
+    }
+    .from {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="rakhi">🎀❤️</div>
+    <h1>🎵 Gowthami — A Special Rakhi Song From Gopi ❤️</h1>
+
+    <p class="message">
+      A special song from your brother, Gopi,<br>
+      with love this Rakhi.
+    </p>
+
+    <button class="play" id="playBtn">▶ Play Song</button>
+
+    <audio id="song" preload="metadata">
+      <source src="rakhi-daram.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+
+    <p class="note">Tap Play and enjoy your special Rakhi song 🎶</p>
+    <div class="from">With love,<br>Gopi ❤️</div>
+  </main>
+
+  <script>
+    const audio = document.getElementById("song");
+    const button = document.getElementById("playBtn");
+
+    button.addEventListener("click", async () => {
+      if (audio.paused) {
+        await audio.play();
+        button.textContent = "⏸ Pause Song";
+      } else {
+        audio.pause();
+        button.textContent = "▶ Play Song";
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      button.textContent = "▶ Play Song";
+    });
+  </script>
+</body>
+</html>
